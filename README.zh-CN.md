@@ -41,7 +41,7 @@ npx skills add xzhih/skills --agent codex --skill agent-plan
 
 “`$dev-flow` 改掉这个错字”会直接修改并验证。“`$explain` 讲讲为什么旧搜索结果没显示”会从输入框讲到哪一行决定接收或丢弃响应。“`$team-orchestration` 先讨论这次迁移怎么分工”只交付分工方案。[流程选择](skills/dev-flow/SKILL.md) · [路由用例](docs/skill-evals/routing-cases.md)
 
-公共实现较重时，由一位负责人先发布协议、mock 和可运行的用例，各消费方就能并行。途中发现的协议变更可单独合入。真实实现接通后，由集成人逐一验证受影响的入口。多个 Worker 复跑同一检查时，共用一份已验证的说明，写清如何准备数据、判断就绪、操作真实入口，以及核对结果和副作用。多人审查由负责人复核证据、合并同根因问题，并列出还没查到的风险。[编排流程](skills/team-orchestration/SKILL.md) · [可复跑的验收](skills/dev-flow/playbooks/deliver.md#hand-off-a-repeatable-check)
+已授权的团队工作中，同一组件的实现、自测和修复由一位负责人持续完成。复用正在进行的任务和仍有效的结果；每项不同的检查指定一位执行人，遇到相关改动、证据缺口、独立验收要求或用户要求时再复跑。相关修改合成一个版本后审查，审查意见汇总交回原负责人。公共实现较重时，一位负责人先发布协议、mock 和用例，各消费方就能并行；真实实现接通后，集成人验证受影响的入口。[团队验收分工](skills/team-orchestration/SKILL.md#assign-verification-once) · [可复跑的验收](skills/dev-flow/playbooks/deliver.md#hand-off-a-repeatable-check)
 
 暂停或换班时，更新现有交接记录，写清还在跑的任务由谁负责、用哪个编号查询、上次看到什么状态，以及淘汰方案的证据和接手后的第一步。恢复时先查原任务的实时状态。项目首次需要持久交接时，使用一份 `docs/dev-flow/<slug>.md`。[暂停与恢复](skills/dev-flow/SKILL.md#handoff-and-resume)
 
