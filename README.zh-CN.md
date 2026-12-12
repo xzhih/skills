@@ -21,13 +21,13 @@ npx skills add xzhih/skills --agent codex --skill agent-plan
 | 入口 | 什么时候用 | 做到哪里停 |
 |---|---|---|
 | `$steady-coding` | 自动处理日常请求，例如改提示词、写实用指南、改一处配置或查一个故障 | 提示词可以直接复制，指南让读者离开对话也能照做。只查原因时，交付证据、能确定的原因和仍需区分的解释。 |
-| `$dev-flow` | 点名为任务选择流程，或接着已有交接往下做 | 按需讲解、排查、修复、重构、优化或交付。小修直接改并验证，只要求维护文档就交付相应页面。 |
+| `$dev-flow` | 改代码前要先定设计、迁移时要协调多个调用方，或需要持续优化到目标值。也可以点名选流程或继续交接。 | 按需讲解、排查、修复、重构、优化或交付。小修直接改并验证，只要求维护文档就交付相应页面。 |
 | `$explain` | 想看懂已有功能、改动、设计选择或 UI 结构 | 沿同一次操作，从控件和状态归属讲到事件处理和界面结果。区分有记录的设计理由与推断。默认在对话里讲，要求留档时再写。 |
 | `$team-orchestration` | 想讨论分工、并行交付、比较同题多解，或让多人分头审查 | 讨论止于分工、依赖和验收。Worker 开工前读指定 skill。负责人验证集成结果，用同一组标准比较候选方案，或汇总所有有证据的审查发现。 |
 | `$agent-plan` | 点名梳理需求、写行为规格、选架构、排实施步骤或设计验收 | 可以只要其中一项。重要架构选择用同一调用方和故障比较两种结构。复杂需求用 Mermaid 树标出保留、暂定和舍弃的分支及理由。旧计划按现状修订，已确认但缺条件的验收保持待验证。 |
 | `$agent-review` | 审查指定计划、PR 或结果，或在仓库、分支、指定范围内寻找改进机会 | 通常一人查明问题、严重程度和覆盖缺口。要求多人审查时，针对同一版本按风险出题。复审核对修复证据，改进审计给机会排序，两者都停在报告。 |
 
-在 Codex 中，`steady-coding` 和 `agent-review` 支持按自然语言自动选择，其余四个入口需要点名调用。已启动的 `$dev-flow` 也会按需读取已安装的对应 skill。单独安装时可以使用随附的四份流程手册。
+在 Codex 中，`steady-coding`、`agent-review` 和 `dev-flow` 都可以根据自然语言请求自动选用。能在实际入口直接修改、验证的小修交给 `$steady-coding`。修到一半发现要先定共享协议时，`$dev-flow` 接着已有的复现和验证结果往下做。只要迁移计划，就交付计划。要直接使用 `$explain`、`$agent-plan` 或 `$team-orchestration` 时点名即可。`$dev-flow` 默认由一个人执行，可按需读取对应 skill，单独安装也有四份流程手册可用。
 
 写代码和审代码都从调用方的约束出发，选择最简单且正确的实现。纯重构在修改前后用同一批输入跑真实入口，比较输出、错误和副作用。修改共享协议时，`$agent-review` 还会检查间接使用方，例如拿旧版生成的文件走一遍新版导入流程。[纯重构](skills/dev-flow/playbooks/deliver.md#refactor-with-the-same-behavior) · [审查规则](skills/agent-review/SKILL.md#review-a-specified-artifact)
 
@@ -37,7 +37,7 @@ npx skills add xzhih/skills --agent codex --skill agent-plan
 
 同类错误反复出现时，`$steady-coding` 先看能否用架构或类型消除出错机会，再考虑 lint、CI 检查或回归测试。需要人工判断的事项写明由谁检查、检查什么。`$agent-review` 核对自动检查能否拦住一个真实旧错，并放行正确用法。[防复发流程](skills/steady-coding/references/engineering-checks.md#prevent-a-recurring-error)
 
-设计选哪条路取决于一个可实测的问题时，`$agent-plan` 写出最小实验，以及什么结果支持各方案。涉及重试或恢复时，还会写清必须始终成立的规则，以及最可能打破它的操作顺序。想实际验证选择，就点名 `$dev-flow` 跑临时原型。大型迁移优先验证一旦出错会推翻最多后续工作的假设。[行为规格](skills/agent-plan/SKILL.md#behavior-specification) · [设计实验](skills/dev-flow/playbooks/deliver.md#settle-a-design-choice)
+设计选哪条路取决于一个可实测的问题时，`$agent-plan` 写出最小实验，以及什么结果支持各方案。涉及重试或恢复时，还会写清必须始终成立的规则，以及最可能打破它的操作顺序。你要求实际验证时，`$dev-flow` 会跑临时原型。大型迁移优先验证一旦出错会推翻最多后续工作的假设。[行为规格](skills/agent-plan/SKILL.md#behavior-specification) · [设计实验](skills/dev-flow/playbooks/deliver.md#settle-a-design-choice)
 
 “`$dev-flow` 改掉这个错字”会直接修改并验证。“`$explain` 讲讲为什么旧搜索结果没显示”会从输入框讲到哪一行决定接收或丢弃响应。“`$team-orchestration` 先讨论这次迁移怎么分工”只交付分工方案。[流程选择](skills/dev-flow/SKILL.md) · [路由用例](docs/skill-evals/routing-cases.md)
 

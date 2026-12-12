@@ -1,6 +1,6 @@
 ---
 name: steady-coding
-description: "Help with everyday how-to questions, practical guides and prompt rewrites, or handle a scoped change or fault diagnosis. Use when the user wants direct, practical help."
+description: "Answer everyday how-to questions, write practical guides, improve prompts, diagnose faults, or make a focused change that can be verified directly at the affected entry."
 ---
 
 # Steady Coding
@@ -14,4 +14,4 @@ Proceed on reversible assumptions within the request. State any that affect the 
 
 For a pure refactor, capture caller-visible outputs, errors and side effects before editing and replay the same cases afterward. For a measurable optimization, use the [A/B and ablation checks](references/engineering-checks.md#compare-optimizations). The [engineering checks](references/engineering-checks.md) also cover workarounds, changes with multiple callers and matching a reference UI. When the same mistake recurs, follow [Prevent a recurring error](references/engineering-checks.md#prevent-a-recurring-error).
 
-Use `$dev-flow` for workflow selection when the user invokes it directly.
+If an authorized fix reveals a blocking design decision or a migration across consumers, carry the reproduction and verified checks into the first unresolved step. When `$dev-flow` is installed, use it for that handoff or for sustained tuning to a target. Within an active workflow, return the evidence to its current playbook.
