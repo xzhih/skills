@@ -6,12 +6,16 @@
 
 ## 安装
 
-以下命令分别列出可用 skill、为 Codex 安装全部六项，以及只安装其中一项。
+运行以下命令，按提示选择要安装的 skill 和目标 agent：
+
+```sh
+npx skills add xzhih/skills
+```
+
+只查看可用 skill，不安装：
 
 ```sh
 npx skills add xzhih/skills --list
-npx skills add xzhih/skills --agent codex --skill '*'
-npx skills add xzhih/skills --agent codex --skill agent-plan
 ```
 
 ## 选择入口

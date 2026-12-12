@@ -6,12 +6,16 @@ Six independently installable skills. Choose the result you want and where the w
 
 ## Install
 
-List the available skills, install all six for Codex, or select one.
+Install interactively, choosing the skills and agents:
+
+```sh
+npx skills add xzhih/skills
+```
+
+To list the available skills without installing them:
 
 ```sh
 npx skills add xzhih/skills --list
-npx skills add xzhih/skills --agent codex --skill '*'
-npx skills add xzhih/skills --agent codex --skill agent-plan
 ```
 
 ## Choose an entry
