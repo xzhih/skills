@@ -14,8 +14,6 @@ npx skills add xzhih/skills --agent codex --skill '*'
 npx skills add xzhih/skills --agent codex --skill agent-plan
 ```
 
-For a local checkout, use `.` in place of `xzhih/skills`.
-
 ## Choose an entry
 
 | Entry | Use it when you want | Where it stops |

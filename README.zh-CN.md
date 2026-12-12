@@ -14,8 +14,6 @@ npx skills add xzhih/skills --agent codex --skill '*'
 npx skills add xzhih/skills --agent codex --skill agent-plan
 ```
 
-从本地仓库安装时，将 `xzhih/skills` 换成 `.`。
-
 ## 选择入口
 
 | 入口 | 什么时候用 | 做到哪里停 |
