@@ -1,11 +1,11 @@
 ---
 name: agent-plan
-description: "Clarify requirements, specify behavior, compare architecture choices, plan an implementation, or design acceptance checks. Use for the particular deliverable requested."
+description: "When named or requested by an active workflow, clarify requirements, specify behavior, compare architectures, plan implementation or design acceptance checks."
 ---
 
 # Agent Plan
 
-Deliver the requested requirements, specification, design decision, plan or acceptance checks. Ground them in the current system, prior decisions and existing evidence. For planning alone, describe new experiments and leave them unrun until execution is requested. Reuse existing flow IDs. State a reversible assumption where it matters. If a decision belongs to the user, identify what it blocks and finish the independent parts.
+Use only the sections needed for the requested deliverable. A request for a plan, spec or decision ends at that artifact. Ground decisions in current behavior and prior evidence. Reuse existing flow IDs. For planning alone, leave experiments and checks unrun. State reversible assumptions, identify decisions that need the user and continue independent work.
 
 ## Requirements
 
@@ -15,7 +15,7 @@ At each meaningful fork, compare the options against the evidence, value, cost a
 
 For a disputed design, state the premise, a plausible counterexample and the evidence that would change the decision. Treat a newly discovered need as a proposal until accepted.
 
-For branching requirements, give a Mermaid tree and a compact decision table. Mark confirmed, provisional and pruned branches consistently and record why each material choice was made. A simple requirement can be stated directly. Stop a branch when the behavior is clear enough to specify, the remaining choice belongs to implementation, or a named decision blocks it. A requirements-only request ends here.
+State simple requirements directly. For complex branches, use a Mermaid tree and a compact decision table. Keep confirmed, provisional and pruned choices consistent and explain their reasons. Stop each branch at clear behavior, an implementation detail or a named blocker.
 
 ## Behavior specification
 
@@ -23,13 +23,13 @@ For each affected flow, describe the actor, starting state, action and observabl
 
 When cancellation, retry or crash recovery can interleave, state what must hold in every relevant order. Give the shortest reachable sequence likely to break that rule and the observable state or effect count that would expose it. Use that sequence as an acceptance case. Draw a state diagram when the ordering is hard to check in prose.
 
-Compare the spec with the original request and reference. Resolve ambiguities that would let two implementers produce conflicting behavior. Keep observations, source inferences and open decisions distinct. For a reference interface, use the [reference UI guide](references/reference-ui.md). A spec-only request stops at the behavior contract.
+Compare the spec with the original request and reference. Resolve ambiguities that would let two implementers produce conflicting behavior. Keep observations, source inferences and open decisions distinct. For a reference interface, use the [reference UI guide](references/reference-ui.md).
 
 ## Architecture decisions
 
 When an open choice changes a shared interface, who owns state, or a boundary that would be costly to move, compare two feasible structures for the same required behavior. Use the current structure as one option when viable. Trace the same real caller and a relevant failure through each. Show where the state or responsibility lives, what the caller passes and receives, and what a migration would touch.
 
-Recommend the simplest structure supported by existing evidence. If the choice turns on an empirical question, specify the smallest representative probe and which observation would favor each option. An inconclusive result leaves the choice open. In a large migration, schedule the test most likely to invalidate the remaining plan as soon as its dependencies are ready. One planner can make this comparison. A design-only request ends with a recommendation or the unrun experiment and its decision rule.
+Recommend the simplest structure supported by existing evidence. If the choice turns on an empirical question, specify the smallest representative probe and which observation would favor each option. An inconclusive result leaves the choice open. In a large migration, schedule the test most likely to invalidate the remaining plan as soon as its dependencies are ready. Give the recommendation or the proposed experiment and its decision rule.
 
 ## Implementation plan
 
@@ -39,7 +39,7 @@ Trace each accepted requirement to a deliverable and each planned step back to a
 
 ## Acceptance design
 
-An acceptance-only request ends with executable checks and coverage gaps.
+For acceptance design alone, deliver executable checks and coverage gaps.
 
 - Require only setup established by the brief or the system. Check that the fixture can reach the required state. Give the starting data, real action or project command, observable pass and fail conditions, and the smallest decisive evidence.
 - Check that a plausible wrong result would fail. A manual retry check must distinguish a user-triggered retry from automatic recovery. If a controlled change is needed to test a check, look for the intended assertion to fail. An unrelated timeout leaves the question open.

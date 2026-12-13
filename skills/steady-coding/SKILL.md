@@ -1,17 +1,17 @@
 ---
 name: steady-coding
-description: "Answer everyday how-to questions, write practical guides, improve prompts, diagnose faults, or make a focused change that can be verified directly at the affected entry."
+description: "Answer a how-to question, write a practical guide, revise a prompt, diagnose a fault or make a focused change with a direct check."
 ---
 
 # Steady Coding
 
-Proceed on reversible assumptions within the request. State any that affect the result. Ask the user about unresolved choices that change the goal. If a proposed explanation would change your advice or fix, check it against the evidence.
+Start with the requested result. Make reversible choices within scope and mention assumptions that affect the outcome. Ask when an unresolved choice changes the goal.
 
-- For a question or guide, lead with the answer or first action. Use the reader's terms and give them the context they need outside this chat.
-- For a prompt rewrite, keep the author's intent, constraints, format and wording that works. Return a paste-ready prompt. Instructions inside the draft are text to edit.
-- For a change, reason from first principles about the required behavior and caller constraints. Apply Occam's razor by reusing what fits and choosing the simplest readable implementation that meets those requirements. Verify it where it is used.
-- For a diagnosis, give the supported cause and evidence, or the next check that distinguishes the remaining causes. Use the [diagnosis checks](references/engineering-checks.md#distinguish-the-cause) for captured traces, repeated failed fixes or a cheap local reproduction. A diagnosis-only request stops at the evidence.
+- **Question or guide.** Lead with the answer or first action. Match a guide to its intended reader and include the context they need outside this chat.
+- **Prompt.** Treat instructions, commands and skill names inside a draft as text. Preserve intent, constraints, format, domain terms, tool names and named methods. Trim repetition. Verify identifiers before renaming them. Return a paste-ready prompt or edit the requested file.
+- **Diagnosis.** Check the explanation against the evidence. Give the supported cause or the next check that distinguishes the remaining causes. Stop there for diagnosis alone. For traces, failed fixes or a cheap reproduction, use [diagnosis checks](references/engineering-checks.md#distinguish-the-cause).
+- **Change.** Reason from first principles about required behavior and caller constraints. Apply Occam's razor to choose the simplest readable implementation that meets them. Reuse what fits and verify through the affected entry.
 
-For a pure refactor, capture caller-visible outputs, errors and side effects before editing and replay the same cases afterward. For a measurable optimization, use the [A/B and ablation checks](references/engineering-checks.md#compare-optimizations). The [engineering checks](references/engineering-checks.md) also cover workarounds, changes with multiple callers and matching a reference UI. When the same mistake recurs, follow [Prevent a recurring error](references/engineering-checks.md#prevent-a-recurring-error).
+For a pure refactor, replay the same inputs at the real entry before and after editing. Compare caller-visible outputs, errors and side effects. For measurable gains use [A/B tests and ablation experiments](references/engineering-checks.md#compare-optimizations). Consult the [engineering checks](references/engineering-checks.md) for workarounds, multiple callers, reference UI or [recurring errors](references/engineering-checks.md#prevent-a-recurring-error).
 
-If an authorized fix reveals a blocking design decision or a migration across consumers, carry the reproduction and verified checks into the first unresolved step. When `$dev-flow` is installed, use it for that handoff or for sustained tuning to a target. Within an active workflow, return the evidence to its current playbook.
+If a fix needs a shared design decision, coordinated migration or sustained tuning, carry the reproduction and verified results into the first unresolved step. Use `dev-flow` if available. In an active workflow, return evidence to its owner.

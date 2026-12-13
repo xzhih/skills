@@ -5,11 +5,11 @@ description: "Plan or run parallel work when explicitly invoked or selected by a
 
 # Team Orchestration
 
-For a discussion, propose assignments, dependencies, owners and acceptance checks, then stop before dispatch. For authorized execution, reuse the agreed scope, active owners and current results. The lead can manage and integrate a single line of work. Add a Manager only for a line that needs its own coordination.
+For discussion, propose owners, dependencies and checks, then stop. For authorized execution, use the available delegation tool. If none is available, identify unassigned work and continue what can be done locally. The lead can coordinate and integrate one workstream. Add a Manager only for a workstream that needs separate coordination.
 
 ## Decide what can start
 
-Before starting, resuming or redirecting work, compare the proposed outcome and checks with live assignments and completed results. What new result will this assignment produce? Reuse the current owner for a matching task, including follow-up fixes. If a result already answers the question, use it. A new patch, agent or workspace alone adds no new question.
+Match the requested outcome against live assignments and completed results. Reuse valid evidence and keep follow-up fixes with the current owner. Dispatch only for an unanswered question or a distinct deliverable.
 
 Trace the real consumers and identify their shared behavior. Keep a coupled component or sequential dependency chain with one writer through self-test and repair. For each parallel deliverable, name its owner, writable area, dependency or contract version, and the check that decides completion. Each Worker must be able to finish and verify a distinct outcome without guessing another Worker's behavior.
 
@@ -45,13 +45,13 @@ Use independent candidates only within authorized comparison work. The user may 
 
 ## Review one candidate by risk
 
-For an authorized multi-reviewer pass, take the review questions from `$agent-review` when installed. Give each reviewer the same fixed candidate (including in-scope uncommitted changes), the intended behavior and a distinct risk to investigate. Ask for the trigger, expected and observed results, supporting evidence and any unchecked area. A discussion ends with the proposed assignments.
+For a team review, reuse risk questions from `agent-review` when available. Give each reviewer the same fixed candidate (including in-scope uncommitted changes), the intended behavior and a distinct risk to investigate. Ask for the trigger, expected and observed results, supporting evidence and any unchecked area.
 
 The lead merges findings with a common cause while preserving each affected consumer. List outstanding coverage, including missing reviewer results or unresolved evidence, with the check that would settle it. For review alone, deliver the consolidated findings and stop.
 
 ## Dispatch and integrate
 
-For execution, use the [dispatch and handoff guidance](references/dispatch.md). Give each Worker its outcome, baseline, required skill paths, shared contract if applicable, writable scope, acceptance check, evidence to return and recipient. Link the project's verified procedure for shared checks. Instruct the Worker to open and read every designated skill in its own environment before starting the assignment. One named integrator owns the final result and checks.
+Follow the [dispatch and handoff guidance](references/dispatch.md). Give each Worker the outcome, baseline, writable scope, contract version, skill paths, acceptance check, evidence to return and recipient. Link the verified procedure for shared checks. Each Worker reads assigned skills on its own host before starting. One integrator owns the final result.
 
 Run the same contract examples against the mock and the real provider. Passing consumer tests against a mock establishes mock integration. After the provider lands, exercise each affected real entry on the integrated version. Record which checks passed on which version and who owns any still pending.
 
