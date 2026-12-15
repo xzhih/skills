@@ -19,7 +19,9 @@ Start at the first unresolved step, carrying forward any reproduction, decisions
 | Create or update a manual, API reference or other maintained page | Only the [document maintenance steps](playbooks/deliver.md#maintain-a-document) |
 | Improve a measurable property, such as latency, memory or database reads | [Optimize](playbooks/optimize.md). For a combined refactor and optimization, also check behavioral equivalence. |
 
-For requirements, a spec, an architecture decision, an implementation plan or acceptance checks alone, use `agent-plan` or the [delivery playbook](playbooks/deliver.md) and stop at that artifact. For review alone use `agent-review` or the playbook and stop at findings. If a specifically required skill is unavailable, identify the affected step and continue independent work.
+For requirements, a spec, an architecture decision, an implementation plan or acceptance checks alone, use `agent-plan` or the [delivery playbook](playbooks/deliver.md) and stop at that artifact. For review alone use `agent-review` or the playbook and stop at findings.
+
+If a step is blocked, including by a missing required skill, continue independent work and report what remains and why. Get user approval before substituting a different deliverable.
 
 ## Choose who does the work
 
@@ -35,6 +37,6 @@ For small tasks, keep the plan and progress in chat. When a durable handoff is r
 
 Record the accepted outcome, actual consumer, candidate version, environment, evidence obtained and who owns the next action. Identify the integrator when work is delegated. For an outstanding check, name one operator and link the [verified procedure](playbooks/deliver.md#hand-off-a-repeatable-check). A newly designed check stays pending until run.
 
-On resume, keep valid results tied to the version tested. Repeat only what a relevant change, a gap or contradiction, a required independent verification or a user request calls for. A new session or status message alone leaves prior results intact. If the next candidate is unknown, keep that check pending and continue independent work. See the [handoff examples](references/worked-handoffs.md).
+On resume, keep valid results tied to the version tested. Repeat only what a relevant change, a gap or contradiction, a required independent verification or a user request calls for. A new session or status message alone leaves prior results intact. If the next candidate is unknown, keep that check pending. See the [handoff examples](references/worked-handoffs.md).
 
 At a requested pause or shift change, record any still-running job, its owner, handle and last observed status. Give the evidence for any rejected approach and the first concrete action on resume. The next owner checks live status before continuing or relaunching the work.
